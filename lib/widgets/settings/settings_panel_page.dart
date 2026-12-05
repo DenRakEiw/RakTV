@@ -137,6 +137,14 @@ class SettingsPanelPage extends StatelessWidget {
                   title: Text("Glassmorphism & Neon Glow"),
                   dense: true,
                 ),
+                // Show/Hide Top-Left RakTV Logo
+                SwitchListTile(
+                  contentPadding: EdgeInsets.symmetric(horizontal: 8),
+                  value: settingsService.showTopLeftLogo,
+                  onChanged: (value) => settingsService.setShowTopLeftLogo(value),
+                  title: Text('Show Top-Left "RakTV" Logo'),
+                  dense: true,
+                ),
                 // Neon Accent Color Picker
                 TextButton(
                   child: Row(

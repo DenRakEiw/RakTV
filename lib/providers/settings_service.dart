@@ -43,6 +43,7 @@ const _showHdmiCardsKey = "raktv_show_hdmi_cards_enabled";
 const _frigateAlertsKey = "raktv_frigate_alerts_enabled";
 const _frigateServerUrlKey = "raktv_frigate_server_url";
 const _iconThemePackKey = "raktv_icon_theme_pack";
+const _showTopLeftLogoKey = "raktv_show_top_left_logo";
 
 class SettingsService extends ChangeNotifier {
   final SharedPreferences _sharedPreferences;
@@ -85,6 +86,7 @@ class SettingsService extends ChangeNotifier {
   bool get frigateAlertsEnabled => _sharedPreferences.getBool(_frigateAlertsKey) ?? true;
   String get frigateServerUrl => _sharedPreferences.getString(_frigateServerUrlKey) ?? "";
   String get iconThemePack => _sharedPreferences.getString(_iconThemePackKey) ?? "default";
+  bool get showTopLeftLogo => _sharedPreferences.getBool(_showTopLeftLogoKey) ?? true;
 
   bool get isAutoNightShiftActive {
     if (!autoNightShiftEnabled) return false;
@@ -277,6 +279,11 @@ class SettingsService extends ChangeNotifier {
 
   Future<void> setIconThemePack(String themePack) async {
     await _sharedPreferences.setString(_iconThemePackKey, themePack);
+    notifyListeners();
+  }
+
+  Future<void> setShowTopLeftLogo(bool show) async {
+    await _sharedPreferences.setBool(_showTopLeftLogoKey, show);
     notifyListeners();
   }
 }

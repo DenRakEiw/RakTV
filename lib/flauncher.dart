@@ -299,17 +299,18 @@ class _FLauncherState extends State<FLauncher> {
   AppBar _appBar(BuildContext context, SettingsService settings) => AppBar(
         title: Row(
           children: [
-            Text(
-              "RakTV",
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                color: settings.neonAccentColor,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 1.2,
-                shadows: [Shadow(color: Colors.black87, blurRadius: 8)],
+            if (settings.showTopLeftLogo)
+              Text(
+                "RakTV",
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  color: settings.neonAccentColor,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 1.2,
+                  shadows: [Shadow(color: Colors.black87, blurRadius: 8)],
+                ),
               ),
-            ),
             if (settings.vaultUnlocked) ...[
-              SizedBox(width: 10),
+              if (settings.showTopLeftLogo) SizedBox(width: 10),
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
